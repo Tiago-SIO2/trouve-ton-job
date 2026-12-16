@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f8fafc;
+  }
+  html.dark {
+    background-color: #070b14;
+  }
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html.dark body {
+    background-color: #070b14;
+    color: #f1f5f9;
+  }
+}
+
+/* Scrollbar SaaS discrète (masquée au repos pour éviter qu'elle colle aux panneaux) */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Empêche le zoom automatique iOS Safari / PWA au focus sur les champs texte (< 16px) */
+@media screen and (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Styles Leaflet épurés (Dark & Light SaaS) */
+.leaflet-container {
+  background: #0b1120;
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+}
+html:not(.dark) .leaflet-container {
+  background: #e2e8f0;
+}
+.leaflet-tooltip {
+  background: rgba(11, 17, 32, 0.94) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(51, 65, 85, 0.9) !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: rgba(11, 17, 32, 0.94) !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(11, 17, 32, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(51, 65, 85, 0.85) !important;
+}
+html:not(.dark) .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+}
+.ttj-company-pin,
+.ttj-center-pin {
+  background: transparent !important;
+  border: none !important;
+}

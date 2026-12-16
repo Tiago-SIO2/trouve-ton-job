@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*.local
+.vercel
+__pycache__
+
+.vercel
+.env*
+
+!.env.example
+/data/cache-v3/
+/data/applied_registry.json
